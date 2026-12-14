@@ -1,24 +1,19 @@
-// Vercel Serverless Function: /api/channels
-// Fetches channel list from upstream public API (2181 channels)
+// Legacy /api/channels handler (uses shared upstream M3U parser)
 // Falls back to local channels.json if upstream fails
-const UPSTREAM_URL = "https://livetgtv.lovable.app/api/public/channels";
+import { fetchTghubPlaylist } from "../functions/_tghub.js";
 
 export default async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Cache-Control", "public, max-age=300, s-maxage=300");
+  res.setHeader("Cache-Control", "public, max-age=120, s-maxage=120");
 
   try {
-    const resp = await fetch(UPSTREAM_URL, {
-      headers: { "User-Agent": "Mozilla/5.0", "Accept": "application/json" },
-      signal: AbortSignal.timeout(5000),
-    });
-    if (resp.ok) {
-      const data = await resp.json();
-      const channels = (data.channels || data || []).map(c => ({
+    const { channels: upstreamChannels } = await fetchTghubPlaylist();
+    if (upstreamChannels.length > 0) {
+      const channels = upstreamChannels.map(c => ({
         id: c.id,
         name: c.name,
         logo: c.logo || "",
-        group: c.category || c.group || "General",
+        group: c.group || "General",
       }));
       return res.status(200).json(channels);
     }

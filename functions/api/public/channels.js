@@ -1,7 +1,7 @@
 // Cloudflare Pages Function: /api/public/channels
 // Public channel directory with optional category, lang, and q filters.
 import { JP_CHANNELS } from "../../_jp.js";
-const UPSTREAM_URL = "https://livetgtv.lovable.app/api/public/channels";
+import { fetchTghubPlaylist } from "../../_tghub.js";
 
 export async function onRequestGet(context) {
   const reqUrl = new URL(context.request.url);
@@ -13,21 +13,8 @@ export async function onRequestGet(context) {
   let rawChannels = [];
 
   try {
-    const upstreamUrl = new URL(UPSTREAM_URL);
-    if (category) upstreamUrl.searchParams.set("category", reqUrl.searchParams.get("category"));
-    if (lang) upstreamUrl.searchParams.set("lang", reqUrl.searchParams.get("lang"));
-    if (q) upstreamUrl.searchParams.set("q", reqUrl.searchParams.get("q"));
-
-    const resp = await fetch(upstreamUrl.toString(), {
-      headers: {
-        "User-Agent": "Mozilla/5.0",
-        "Accept": "application/json",
-      },
-    });
-    if (resp.ok) {
-      const data = await resp.json();
-      rawChannels = data.channels || data || [];
-    }
+    const { channels: upstreamChannels } = await fetchTghubPlaylist();
+    rawChannels = upstreamChannels;
   } catch (_) {}
 
   // Fallback to static channels.json if upstream failed

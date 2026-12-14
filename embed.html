@@ -676,8 +676,8 @@
           }
         } else {
           // === DEPLOYED MODE ===
-          // Route livetgtv proxy & HTTP JP relay URLs through our own /api/proxy to avoid CORS/Mixed-Content
-          if (url.includes("livetgtv.lovable.app/api/") || url.includes("103.255.250.188") || url.includes("103-255-250-188.sslip.io")) {
+          // Route HTTP JP relay URLs through our own /api/proxy to avoid CORS/Mixed-Content
+          if (url.includes("103.255.250.188") || url.includes("103-255-250-188.sslip.io")) {
             request.uris[0] = `/api/proxy?url=${encodeURIComponent(url)}`;
             return;
           }
@@ -837,7 +837,7 @@
 
           const isLocal = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
           const isDirectCDN = streamUrl.includes("jiotvpllive.cdn.jio.com");
-          const isProxyStream = streamUrl.includes("livetgtv.lovable.app/api/") || streamUrl.includes("103.255.250.188") || streamUrl.includes("103-255-250-188.sslip.io");
+          const isProxyStream = streamUrl.includes("103.255.250.188") || streamUrl.includes("103-255-250-188.sslip.io");
 
           if (isLocal) {
             streamUrl = `/proxy?url=${encodeURIComponent(streamUrl)}`;

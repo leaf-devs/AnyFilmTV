@@ -110,7 +110,7 @@ async function createShakaPlayer() {
   player.addEventListener("adaptation", onTrackAdaptation);
 
   // Request filter: Injects the channel-specific auth cookie into CDN requests.
-  // For proxy channels (livetgtv), routes through our own /api/proxy to avoid CORS.
+  // For HTTP JP relay channels, routes through our own /api/proxy to avoid CORS/Mixed-Content.
   player.getNetworkingEngine().registerRequestFilter((type, request) => {
     try {
       const url = request.uris[0];
@@ -147,8 +147,8 @@ async function createShakaPlayer() {
         // Skip URLs already going through our proxy (avoid double-proxying)
         if (url.includes("/api/proxy?")) return;
 
-        // Route livetgtv proxy & HTTP JP relay URLs through our own /api/proxy to avoid CORS/Mixed-Content
-        if (url.includes("livetgtv.lovable.app/api/") || url.includes("103.255.250.188") || url.includes("103-255-250-188.sslip.io")) {
+        // Route HTTP JP relay URLs through our own /api/proxy to avoid CORS/Mixed-Content
+        if (url.includes("103.255.250.188") || url.includes("103-255-250-188.sslip.io")) {
           request.uris[0] = `/api/proxy?url=${encodeURIComponent(url)}`;
           return;
         }
@@ -1178,7 +1178,7 @@ async function playChannel(channel, isRetry = false, skipPushState = false) {
       currentChannel._streamUrl = targetStream;
 
       const isDirectCDN = targetStream.includes("jiotvpllive.cdn.jio.com");
-      const isProxyStream = targetStream.includes("livetgtv.lovable.app/api/") || targetStream.includes("103.255.250.188") || targetStream.includes("103-255-250-188.sslip.io");
+      const isProxyStream = targetStream.includes("103.255.250.188") || targetStream.includes("103-255-250-188.sslip.io");
       const isLocal = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
 
       if (isLocal) {

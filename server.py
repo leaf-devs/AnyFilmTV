@@ -24,7 +24,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 M3U_LOCAL_PATH = os.path.join(BASE_DIR, "temp", "AnyFilm", "temp", "jio_playlist.m3u")
 
 PLAYLIST_URLS = [
-    "https://livetgtv.lovable.app/api/public/playlist.m3u",
+    "https://tghub.lindahicks827.workers.dev/",
     "https://still-haze-50d5.lindahicks827.workers.dev/playlist.m3u"
 ]
 

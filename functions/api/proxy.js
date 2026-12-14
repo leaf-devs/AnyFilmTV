@@ -1,5 +1,5 @@
 // Cloudflare Pages Function: /api/proxy
-// Proxies requests to upstream URLs (livetgtv proxy, HLS segments, etc.)
+// Proxies requests to upstream URLs (HLS segments, logos, etc.)
 // to avoid CORS issues when playing streams from the browser.
 
 export async function onRequestGet(context) {
@@ -19,10 +19,10 @@ export async function onRequestGet(context) {
     
     // Only allow proxying to known safe domains
     const allowedDomains = [
-      "livetgtv.lovable.app",
       "jiotvpllive.cdn.jio.com",
       "jiotvmblive.cdn.jio.com",
       "dishmt.slivcdn.com",
+      "gec-007-jc.slivcdn.com",
       "mini.allinonereborn.site",
       "allinonereborn2.online",
       "103.255.250.188",
